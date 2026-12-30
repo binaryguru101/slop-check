@@ -1185,7 +1185,8 @@ export function checkFile(file, allEnabled, baseline, path = file.path, stats = 
     if (line.text.length > MAX_LINE_LENGTH) {
       continue;
     }
-    if (comments[i].isMarkup && comments[i].comment === null) {
+    const plainMarkup = comments[i].isMarkup && comments[i].comment === null;
+    if (plainMarkup && !boundaryLines.has(line.number)) {
       continue;
     }
 
@@ -1207,6 +1208,7 @@ export function checkFile(file, allEnabled, baseline, path = file.path, stats = 
       activeInfo = testInfo;
       activeRules = testRules;
     }
+    if (plainMarkup) activeRules = activeRules.filter((rule) => rule.id === 'source-code-fence');
     // The line right above in the whole file, when the caller has it. A rule that reads a
     // header (a Python `def test_...:`) needs it; of the comment data it only says if the line is a comment.
     const contextIndex = contextIndexByNumber ? contextIndexByNumber.get(line.number) : i;
@@ -1224,7 +1226,7 @@ export function checkFile(file, allEnabled, baseline, path = file.path, stats = 
     const commentBlock = () => (contextIndex === undefined
       ? readCommentBlock(file.lines, comments, i, isNewLine)
       : readCommentBlock(contextLines, contextComments, contextIndex, isNewLine));
-    const text = comments[i].markupText ?? line.text;
+    const text = plainMarkup ? line.text : (comments[i].markupText ?? line.text);
     const baseCtx = { text, ...comments[i], previousIsComment, previous: above, next, lookahead, codeBelow, commentBlock, file: activeInfo, debugWrappers: debugWrappers ? debugWrappers[i] : null, inFence: Boolean(fenced && fenced.has(line.number)), fenceKnown: file.fenceKnown, isFileBoundary: boundaryLines.has(line.number) };
     const lineComments = comments[i].comments;
     const contexts = lineComments && lineComments.length > 1

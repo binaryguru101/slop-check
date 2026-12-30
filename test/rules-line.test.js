@@ -2183,3 +2183,12 @@ describe('source-code-fence', () => {
     assert.deepEqual(findings('test/fixtures/answer.ts', [fence + 'ts', 'run();', fence]), []);
   });
 });
+
+test('only boundary fences in markup get checked (#825)', () => {
+  const fence = '\x60\x60\x60';
+  for (const ext of ['html', 'vue', 'svelte', 'astro']) {
+    const lines = [fence + ext, '<pre>', fence, '</pre>', fence].map((text, i) => ({ number: i + 1, text }));
+    const found = checkFile({ path: 'example.' + ext, lines, markerLines: lines, fenceKnown: true }, DEFAULT_RULES);
+    assert.deepEqual(found.map(item => [item.rule, item.line]), [['source-code-fence', 1], ['source-code-fence', 5]]);
+  }
+});
