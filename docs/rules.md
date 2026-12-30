@@ -483,6 +483,7 @@ Not flagged: any suppression that names a rule or warning id, such as
 ## change-history-comment
 
 Medium. On by default.
+The change history rule leaves credit links such as “Modified from” followed by a URL alone.
 
 Catches comments that start by describing the edit: `// Updated to use ...`,
 `// Changed from ...`, `// Added error handling`, `// Fixed the bug where ...`,

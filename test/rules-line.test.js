@@ -2183,3 +2183,11 @@ describe('source-code-fence', () => {
     assert.deepEqual(findings('test/fixtures/answer.ts', [fence + 'ts', 'run();', fence]), []);
   });
 });
+
+test('credit links are different from edit notes (#659)', () => {
+  for (const verb of ['Modified', 'Changed', 'Replaced']) {
+    assertClean('change-history-comment', 'a.js', '// ' + verb + ' from https://example.org/source');
+    assertClean('change-history-comment', 'a.py', '# ' + verb + ' from http://example.org/source');
+    assertFlags('change-history-comment', 'a.js', '// ' + verb + ' from callbacks to promises');
+  }
+});

@@ -938,6 +938,7 @@ function codeBeforeComment(text, marker) {
 }
 
 function isHistoryComment(comment) {
+  if (/^(?:modified|changed|replaced)\s+from\s+https?:\/\/\S+/i.test(comment)) return false;
   if (/^new:/i.test(comment) || HISTORY_CHANGE.test(comment) || HISTORY_SWAP.test(comment)) {
     return true;
   }
