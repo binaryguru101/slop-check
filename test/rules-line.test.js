@@ -2183,3 +2183,14 @@ describe('source-code-fence', () => {
     assert.deepEqual(findings('test/fixtures/answer.ts', [fence + 'ts', 'run();', fence]), []);
   });
 });
+
+test('guards that reject a placeholder value (#645)', () => {
+  for (const op of ['==', '===', '!=', '!==']) {
+    assertClean('placeholder-value', 'a.js', "if (secret " + op + " 'changeme') stop();");
+    assertClean('placeholder-value', 'a.js', "if ('your-api-key-here' " + op + " key) stop();");
+  }
+  assertClean('placeholder-value', 'a.py', 'if SECRET_KEY == "changeme":');
+  assertFlags('placeholder-value', 'a.js', "key = 'changeme';");
+  assertFlags('placeholder-value', 'a.js', "key || 'changeme';");
+  assertFlags('placeholder-value', 'a.js', "if (key == 'changeme') key = 'changeme';");
+});

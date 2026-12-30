@@ -667,6 +667,7 @@ and files such as `.env.example` or `config.sample.json`. An example file is one
 `*.example.*` or `*.sample.*`, or any file inside an `example`, `examples`,
 `sample`, `samples`, `demo`, `demos` or `fixtures` folder. Folders under `java/`,
 `kotlin/`, `scala/` or `groovy/` are a package name, so `com/example/demo` is not one.
+Equality checks against template strings no longer count as assigned placeholders.
 
 In code, catches values like `your-api-key-here`, `YOUR_API_KEY`,
 `"<your-server-url>"`, `REPLACE_ME` and `"changeme"`. A name where a

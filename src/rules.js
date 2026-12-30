@@ -436,7 +436,10 @@ function isMarkdownPlaceholderValue(text) {
   return false;
 }
 
+const PLACEHOLDER_COMPARISON = /(?:[!=]==?\s*(?:"[^"\n]*"|'[^'\n]*')|(?:"[^"\n]*"|'[^'\n]*')\s*[!=]==?)/g;
+
 function isPlaceholderValue(text) {
+  text = text.replace(PLACEHOLDER_COMPARISON, " ");
   for (const pattern of PLACEHOLDER_VALUES) {
     const match = pattern.exec(text);
     if (match === null) {
