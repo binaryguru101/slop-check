@@ -2183,3 +2183,11 @@ describe('source-code-fence', () => {
     assert.deepEqual(findings('test/fixtures/answer.ts', [fence + 'ts', 'run();', fence]), []);
   });
 });
+
+test('short omissions need an ellipsis (#679)', () => {
+  for (const text of ['... the rest of the component', '... your existing code', '... more code here', 'Rest of your code...']) {
+    assertFlags('placeholder-code', 'a.js', '// ' + text);
+  }
+  assertClean('placeholder-code', 'a.js', '// The rest of your code runs after login');
+  assertClean('placeholder-code', 'a.js', '// Read more code here');
+});

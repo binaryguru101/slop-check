@@ -183,6 +183,8 @@ function hasSandboxPath(text) {
 }
 
 const PLACEHOLDER_CODE = [
+  /^(?:\.{3}|…)\s*(?:the rest of (?:the|your) \w+|your existing code|more code(?: here)?)\s*(?:\.{3}|…)?$/i,
+  /^(?:the )?rest of your code\s*(?:\.{3}|…)$/i,
   /^(?:\.{3}|…)\s*[([]?\s*(?:rest of|keep (?:the )?rest)\b/i,
   /^(?:\.{3}|…)\s*[([]?\s*(?:existing|remaining|other|previous|unchanged)\s+(?:code|methods?|functions?|fields?|properties|props|imports?|exports?|styles?|routes?|handlers?|tests?|cases?|steps?|items?|options?|config|configuration|setup|logic|implementation|helpers?|components?|modules?|classes?|types?|interfaces?|endpoints?|rules?|lines?|statements?|checks?|validators?|middleware|hooks?|reducers?|actions?|selectors?|columns?|rows?|tables?|queries|schemas?|models?|views?|templates?|blocks?|sections?|branches?|args?|arguments?|params?|parameters?|vars?|variables?|constants?|definitions?|declarations?|members?|attributes?|entries|values?|keys?|elements?|nodes?|tokens?|patterns?|callbacks?|listeners?|events?|commands?|tasks?|jobs?|stages?|targets?|deps|dependencies|plugins?|presets?|scripts?|files?|paths?|headers?|body|content|markup|html|css|jsx|tsx|stuff)(?:,?\s*[([]?(?:(?:remains?|stays?|is|are|goes)\s+)?(?:the same|unchanged|as[- ]is|here|above|below))?\s*[)\]]?\s*(?:\.{1,3}|…)?$/i,
   // Only the word, as in "... unchanged", or a note between two ellipses, as in "... existing user code ...".

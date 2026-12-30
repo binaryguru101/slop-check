@@ -146,6 +146,7 @@ it('empties the cart', checkEmptyCart);
 ## placeholder-code
 
 High. On by default.
+The placeholder rule catches more omitted sections, including “... your existing code”.
 
 Catches comments such as `// ... existing code ...`, `// ... rest of the code`,
 `// ... (rest of the code remains the same)`, `// Rest of the code remains unchanged`,
