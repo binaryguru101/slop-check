@@ -2183,3 +2183,17 @@ describe('source-code-fence', () => {
     assert.deepEqual(findings('test/fixtures/answer.ts', [fence + 'ts', 'run();', fence]), []);
   });
 });
+
+test('expected exceptions in Java and PHP tests (#666)', () => {
+  for (const [path, name, fail] of [
+    ['src/test/java/CartTest.java', 'expected', 'fail();'],
+    ['tests/CartTest.php', '$expected', '$this->fail("no exception");'],
+  ]) {
+    const ordinary = '} catch (Exception ' + name.replace('expected', 'e') + ') {}';
+    assertClean('empty-catch', path, '} catch (Exception ' + name + ') {}');
+    assert.ok(!ruleIds(path, [fail, ordinary]).includes('empty-catch'));
+    assert.ok(ruleIds(path, ['// fail();', ordinary]).includes('empty-catch'));
+    assertFlags('empty-catch', path, ordinary);
+    assertFlags('empty-catch', path.replace('tests/', '').replace('src/test/java/', '').replace('CartTest', 'Cart'), ordinary);
+  }
+});

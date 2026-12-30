@@ -1094,6 +1094,12 @@ function isEmptyCatch(ctx) {
       return true;
     }
   }
+  if (ctx.file.isTest && ['java', 'php'].includes(ctx.file.extension) && /\bcatch\s*\(/.test(code)) {
+    if (/\bcatch\s*\([^)]*\s+\$?expected\s*\)/.test(code)) return false;
+    const previous = ctx.previous;
+    if (previous && !previous.isCommentLine &&
+        /^\s*(?:(?:\w+\.)*|\$this->|self::)fail\s*\(.*\)\s*;?\s*$/.test(previous.text)) return false;
+  }
   const sameLine = EMPTY_CATCH_SAME_LINE.exec(code);
   if (sameLine && !isDeliberateCatchName(sameLine[1], ctx.file.extension) && !hasCommentAfterBrace(code, ctx.comment)) {
     return true;

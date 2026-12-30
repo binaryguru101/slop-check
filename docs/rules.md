@@ -29,6 +29,7 @@ change.
 ## empty-catch
 
 High. On by default.
+In Java and PHP tests, a catch named expected or directly following a fail call can document an expected exception.
 
 Catches a named `catch` block with nothing in it, an empty `.catch()` handler
 on a discarded promise chain in JavaScript or TypeScript, a broad Python `except` (`except:`,
